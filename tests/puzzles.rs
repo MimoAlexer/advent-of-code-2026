@@ -71,3 +71,33 @@ fn day06_center_with_shuffled_labels_and_one_way_listings() {
     assert!(solve(6, 1, "7-8").is_err());
     assert!(solve(6, 2, &input).is_err());
 }
+
+#[test]
+fn day06_orients_grid_in_absolute_coordinates() {
+    let label = |x: usize, y: usize| match (x, y) {
+        (27, 10) => 1,
+        (9, 39) => 2,
+        (36, 15) => 3,
+        (2, 3) => 2026,
+        _ => 3000 + x + 41 * y,
+    };
+    let mut input = String::new();
+    for y in 0..41 {
+        for x in 0..41 {
+            if x < 40 {
+                input.push_str(&format!("{}-{}\n", label(x, y), label(x + 1, y)));
+            }
+            if y < 40 {
+                input.push_str(&format!("{}-{}\n", label(x, y), label(x, y + 1)));
+            }
+        }
+    }
+    assert_eq!(solve(6, 2, &input).unwrap(), "22,23");
+}
+
+#[test]
+fn day07_follows_only_reachable_rules_and_preserves_exact_midpoints() {
+    let input = "SHOVEL is between M and N\nN is +1,-1 from M\nM is between A and B\nA is at -2,10\nB is at 3,-7\nG is -4,+0 from H\n";
+    assert_eq!(solve(7, 1, input).unwrap(), "1,1");
+    assert!(solve(7, 1, "SHOVEL is +1,+0 from LOOP\nLOOP is +0,+0 from SHOVEL").is_err());
+}

@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 mod day05;
 mod day06;
+mod day07;
 
 pub type Answer = Result<String, String>;
 
@@ -16,6 +17,7 @@ pub fn solve(day: u8, part: u8, input: &str) -> Answer {
         4 => Ok(d04(&input, part).to_string()),
         5 => day05::solve(&input, part),
         6 => day06::solve(&input, part),
+        7 => day07::solve(&input, part),
         _ => Err(format!("day {day} is not implemented")),
     }
 }
